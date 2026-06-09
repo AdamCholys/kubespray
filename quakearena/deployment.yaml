@@ -20,7 +20,6 @@ spec:
             - containerPort: 8080
           securityContext:
             allowPrivilegeEscalation: false
-            runAsNonRoot: true
           resources:
             requests:
               cpu: 250m
