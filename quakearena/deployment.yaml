@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quakearena
+  namespace: quakearena
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: quakearena
+  template:
+    metadata:
+      labels:
+        app: quakearena
+    spec:
+      containers:
+        - name: quakearena
+          image: awakenedpower/quakejs-rootless
+          ports:
+            - containerPort: 8080
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
